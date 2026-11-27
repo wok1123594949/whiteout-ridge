@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="白境速降是一款原创 2D 滑雪跑酷游戏。跃过雪脊，完成空翻，抢在雪崩前冲下山。">
+  <title>白境速降 · WHITEOUT RIDGE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23ff9b67'/%3E%3Cpath d='M7 34l13-21 8 13 4-6 9 14H7z' fill='none' stroke='%2314192a' stroke-width='2.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./art.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M2 20 10 6l5 8 3-4 4 10H2Z"/><path d="m7.5 10.5 2.5 2 2.4-2"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V3m0 2c5-5 9 5 14 0v10c-5 5-9-5-14 0"/></symbol>
+    <symbol id="i-pack" viewBox="0 0 24 24"><path d="M6 8h12a2 2 0 0 1 2 2v10H4V10a2 2 0 0 1 2-2Zm3 0V5a3 3 0 0 1 6 0v3M4 14h16m-8-2v4"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8m-4-5v5M7 3h10v8a5 5 0 0 1-10 0V3Zm0 2H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm5 4 6 6m0-6-6 6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5m-5 13h5v-5M3 16v5h5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7V5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><path d="m12 2 8.5 5v10L12 22l-8.5-5V7L12 2Z"/><path d="m12 8 3.5 4-3.5 4-3.5-4 3.5-4Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 4 8m-4-8V5m0 6h6"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h13a2.5 2.5 0 1 0-2.5-2.5M3 12h17a2.5 2.5 0 1 1-2.5 2.5M3 16h9a2.5 2.5 0 1 1-2.5 2.5"/></symbol>
+  </svg>
+  <header class="topbar">
+    <a class="brand" href="#slope" aria-label="白境速降">
+      <span class="brand-mark"><svg><use href="#i-mountain"/></svg></span>
+      <span>WHITEOUT<span class="brand-accent">.</span><small>RIDGE ARCADE</small></span>
+    </a>
+    <nav aria-label="游戏菜单">
+      <a class="nav-item selected" href="#slope"><svg><use href="#i-mountain"/></svg><span>赛道</span></a>
+      <button class="nav-item" id="missions"><svg><use href="#i-flag"/></svg><span>任务</span><i id="mission-notice" hidden></i></button>
+      <button class="nav-item" id="gear"><svg><use href="#i-pack"/></svg><span>装备</span></button>
+    </nav>
+    <div class="top-tools">
+      <span class="wallet" aria-label="雪晶余额"><svg><use href="#i-coin"/></svg><b id="wallet">0</b></span>
+      <button class="icon-button" id="sound" aria-label="关闭音效" aria-pressed="false" title="关闭音效"><svg><use id="sound-icon" href="#i-sound"/></svg></button>
+    </div>
+  </header>
+  <main id="slope">
+    <div class="stage-shell">
+      <section class="stage" id="stage" aria-label="白境速降游戏">
+        <canvas id="scene" aria-label="滑雪赛道"></canvas>
+        <div class="poster-scrim" id="poster-scrim"></div>
+        <div class="stage-top">
+          <div class="location" id="location"><svg><use href="#i-mountain"/></svg><span>松影峰</span><i></i><span class="location-en">PINE RIDGE</span></div>
+          <div class="stage-tools">
+            <button id="pause" class="icon-button on-stage" aria-label="暂停" title="暂停" hidden><svg><use href="#i-pause"/></svg></button>
+            <button id="fullscreen" class="icon-button on-stage" aria-label="全屏" title="全屏"><svg><use href="#i-expand"/></svg></button>
+          </div>
+        </div>
+        <div class="hero" id="hero">
+          <p class="hero-kicker">A L P I N E &nbsp; D O W N H I L L</p>
+          <h1 aria-label="白境速降"><span>WHITEOUT</span><span class="outline-title">RIDGE<span class="hero-period">.</span></span></h1>
+          <div class="hero-subtitle">白境速降</div>
+          <p class="hero-description">跃过雪脊，甩开雪崩。</p>
+          <div class="hero-actions">
+            <button class="primary" id="start"><svg><use href="#i-play"/></svg>开始速降</button>
+            <span class="start-shortcut">按 <kbd>SPACE</kbd> 开始</span>
+          </div>
+        </div>
+        <div id="best" class="best"><svg><use href="#i-trophy"/></svg><span>个人纪录<strong id="best-value">0</strong></span></div>
+        <div id="hud" class="hud" hidden>
+          <div class="run-stats">
+            <div><span>分数</span><strong id="score">0</strong><small id="multiplier">×1</small></div>
+            <div><span>距离</span><strong id="distance">0</strong><small>m</small></div>
+            <div><span>雪晶</span><strong id="crystals">0</strong></div>
+          </div>
+          <div class="danger" id="danger"><span><svg><use href="#i-wind"/></svg>雪崩距离</span><b id="gap"></b><div class="danger-track"><div id="danger-fill"></div></div></div>
+        </div>
+        <div class="event" id="event" role="status" hidden></div>
+        <div class="run-bottom" id="run-bottom" hidden>
+          <div class="mount-status"><span id="mount-name">双板</span><b id="speed">0 km/h</b></div>
+          <button id="jump" class="jump-button" aria-label="点按跳跃，按住空翻"><svg><use href="#i-flip"/></svg><span id="jump-label">跳跃 / 空翻</span></button>
+        </div>
+        <div class="overlay" id="game-overlay" hidden>
+          <section class="result-panel" id="result-panel" aria-labelledby="result-title">
+            <div class="panel-emblem"><svg><use id="result-icon" href="#i-trophy"/></svg></div>
+            <h2 id="result-title"></h2>
+            <p id="result-message"></p>
+            <div id="result-stats" class="result-stats"></div>
+            <div class="overlay-actions"><button class="primary" id="retry"><svg><use href="#i-play"/></svg><span></span></button><button class="secondary" id="home">返回营地</button></div>
+          </section>
+        </div>
+      </section>
+      <div class="control-strip" aria-label="操作说明">
+        <div class="control-title"><span class="active-dot"></span>操作指南</div>
+        <div class="control-item"><kbd>SPACE</kbd><span><b>轻按</b> 跳跃</span></div>
+        <div class="control-item"><kbd>SPACE</kbd><span><b>空中长按</b> 空翻</span></div>
+        <div class="control-item"><kbd>ESC</kbd><span>暂停</span></div>
+        <div class="touch-control"><b>轻点</b> 跳跃 <span>·</span> <b>空中长按</b> 空翻</div>
+        <button class="text-button" id="help" aria-haspopup="dialog">玩法说明 <span aria-hidden="true">?</span></button>
+      </div>
+    </div>
+    <section class="trails" aria-labelledby="trails-heading">
+      <div class="section-heading">
+        <div><p>THE SLOPES</p><h2 id="trails-heading">选择雪道</h2></div>
+        <p class="trail-count" id="trail-count"></p>
+      </div>
+      <div class="trail-list" id="trail-list"></div>
+    </section>
+  </main>
+  <dialog id="menu" aria-labelledby="menu-title">
+    <button id="close-menu" class="icon-button close-menu" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+    <p class="menu-kicker" id="menu-kicker"></p>
+    <h2 id="menu-title"></h2>
+    <div id="menu-content"></div>
+  </dialog>
+</body>
+</html>
